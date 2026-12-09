@@ -8,107 +8,123 @@ const cashoraSupabase = window.supabase.createClient(
 );
 
 
-async function updateDashboard() {
-  const {
-    data: { user }
-  } = await cashoraSupabase.auth.getUser();
+// CASHORA AUTH PAGE
 
-  if (!user) return;
+let authMode = "login";
 
-  const { data: transactions, error } =
-    await cashoraSupabase
-      .from("wallet_transactions")
-      .select("amount_points")
-      .eq("user_id", user.id);
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  const totalPoints = (transactions || []).reduce(
-    (sum, item) => sum + item.amount_points,
-    0
-  );
-
-  document.getElementById("points").textContent =
-    totalPoints;
-
-  document.getElementById("balance").textContent =
-    (totalPoints / 100).toFixed(2);
-
-  const { count } = await cashoraSupabase
-    .from("user_tasks")
-    .select("*", { count: "exact", head: true })
-    .eq("user_id", user.id)
-    .eq("status", "approved");
-
-  document.getElementById("completed").textContent =
-    count || 0;
+function showLogin() {
+  authMode = "login";
+  updateAuthPage();
+  document.getElementById("authOverlay").classList.add("active");
 }
 
-async function claimDaily() {
-  const {
-    data: { user }
-  } = await cashoraSupabase.auth.getUser();
-
-  if (!user) {
-    alert("Please login to claim your daily reward.");
-    return;
-  }
-
-  const { data, error } = await cashoraSupabase.rpc(
-    "claim_daily_reward"
-  );
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  if (!data.success) {
-    alert(data.message);
-    return;
-  }
-
-  alert("Congratulations! 10 points added to your wallet.");
-  updateDashboard();
+function showSignup() {
+  authMode = "signup";
+  updateAuthPage();
+  document.getElementById("authOverlay").classList.add("active");
 }
 
+function closeAuth() {
+  document.getElementById("authOverlay").classList.remove("active");
+}
 
-points += 10;
-completed++;
-dailyClaimed = true;
+function switchAuth() {
+  authMode = authMode === "login" ? "signup" : "login";
+  updateAuthPage();
+}
 
-document.getElementById("dailyBtn").textContent = "Claimed";
-updateDashboard();
+function updateAuthPage() {
+  const signup = authMode === "signup";
 
-alert("Demo reward: 10 points added!");
+  document.getElementById("authTitle").textContent =
+    signup ? "Create Account" : "Welcome Back";
 
+  document.getElementById("authSubtitle").textContent =
+    signup ? "Join Cashora and start earning" : "Login to your Cashora account";
 
-function completeTask(button, reward) {
-  if (button.dataset.done === "true") {
-    alert("This demo task is already completed.");
-    return;
+  document.getElementById("nameField").style.display =
+    signup ? "block" : "none";
+
+  document.getElementById("authName").required = signup;
+
+  document.getElementById("authSubmit").textContent =
+    signup ? "Create Account" : "Login";
+
+  document.getElementById("authSwitchText").textContent =
+    signup ? "Already have an account?" : "Don't have an account?";
+
+  document.getElementById("authSwitchBtn").textContent =
+    signup ? "Login" : "Sign Up";
+
+  document.getElementById("authMessage").textContent = "";
+}
+
+document.getElementById("authForm").addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("authName").value.trim();
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+  const submitButton = document.getElementById("authSubmit");
+
+  message.textContent = "";
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait...";
+
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await cashoraSupabase.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: name
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      message.style.color = "#059669";
+      message.textContent =
+        "Account created! Check your email if confirmation is required.";
+
+      if (data.session) {
+        closeAuth();
+        if (typeof updateAuthUI === "function") {
+          updateAuthUI(data.user);
+        }
+      }
+
+    } else {
+      const { data, error } = await cashoraSupabase.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      closeAuth();
+
+      if (typeof updateAuthUI === "function") {
+        updateAuthUI(data.user);
+      }
+
+      if (typeof updateDashboard === "function") {
+        updateDashboard();
+      }
+    }
+
+  } catch (error) {
+    message.style.color = "#dc2626";
+    message.textContent = error.message;
   }
 
-  points += reward;
-  completed++;
-
-  button.dataset.done = "true";
-  button.textContent = "Completed";
-  button.disabled = true;
-
-  updateDashboard();
-  alert("Demo task completed! " + reward + " points added.");
-}
-
-function goToTasks() {
-  document.getElementById("tasks").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
+  submitButton.disabled = false;
+  submitButton.textContent =
+    authMode === "signup" ? "Create Account" : "Login";
+});
 
 async function showLogin() {
   const email = prompt("Enter your email:");
