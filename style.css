@@ -1,0 +1,370 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.navbar {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #172033;
+  text-decoration: none;
+}
+
+.logo span {
+  color: white;
+  background: #12b886;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: #647084;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #12b886;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.login-btn,
+.outline-btn {
+  background: white;
+  border: 1px solid #dce3ed;
+  padding: 12px 22px;
+  border-radius: 10px;
+  color: #172033;
+}
+
+.hero {
+  margin: 45px 8%;
+  padding: 65px;
+  border-radius: 28px;
+  background: #10233d;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-content {
+  max-width: 500px;
+}
+
+.tag {
+  color: #12b886;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #12b886;
+}
+
+.hero p {
+  color: #b7c4d6;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  background: #12b886;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  margin-top: 25px;
+}
+
+.hero-card {
+  background: white;
+  color: #172033;
+  width: 330px;
+  min-width: 280px;
+  padding: 28px;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px #0002;
+}
+
+.card-top,
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-top {
+  font-size: 13px;
+  color: #778296;
+}
+
+.status {
+  color: #12b886;
+}
+
+.hero-card h2 {
+  font-size: 42px;
+  margin: 22px 0 5px;
+}
+
+.hero-card p {
+  color: #778296;
+  font-size: 13px;
+}
+
+.card-bottom {
+  border-top: 1px solid #edf0f5;
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.card-bottom small {
+  color: #778296;
+}
+
+.card-bottom h3 {
+  margin-top: 8px;
+}
+
+.stats {
+  margin: 0 8%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-box {
+  background: white;
+  padding: 25px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+}
+
+.stat-box span {
+  font-size: 28px;
+}
+
+.stat-box h3 {
+  margin: 15px 0 8px;
+}
+
+.stat-box p {
+  color: #778296;
+  font-size: 14px;
+}
+
+.tasks-section {
+  margin: 70px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.section-heading h2,
+.wallet-section h2 {
+  font-size: 32px;
+  margin-top: 12px;
+}
+
+.task-list {
+  display: grid;
+  gap: 15px;
+}
+
+.task {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.task-icon {
+  background: #e8fbf4;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info p {
+  color: #778296;
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+.task button {
+  background: #e8fbf4;
+  color: #07976b;
+  padding: 12px 18px;
+  border-radius: 10px;
+}
+
+.wallet-section {
+  margin: 0 8% 50px;
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 20px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wallet-section p {
+  color: #778296;
+  margin-top: 10px;
+}
+
+.wallet-section .primary-btn {
+  margin-top: 0;
+}
+
+.notice {
+  margin: 0 8% 50px;
+  padding: 20px;
+  background: #fff8e6;
+  border: 1px solid #f5df9f;
+  border-radius: 12px;
+  color: #735b18;
+}
+
+.notice p {
+  margin-top: 8px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+footer {
+  background: #10233d;
+  color: white;
+  padding: 40px 8%;
+  text-align: center;
+}
+
+footer p {
+  color: #b7c4d6;
+  margin: 20px 0;
+}
+
+footer small {
+  color: #8798ad;
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    margin: 25px 5%;
+    padding: 35px 25px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-card {
+    width: 100%;
+  }
+
+  .stats {
+    margin: 0 5%;
+    grid-template-columns: 1fr;
+  }
+
+  .tasks-section {
+    margin: 50px 5%;
+  }
+
+  .section-heading {
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .task {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .task-icon {
+    padding: 10px;
+  }
+
+  .task button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .wallet-section {
+    margin: 0 5% 35px;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .notice {
+    margin: 0 5% 35px;
+  }
+}
