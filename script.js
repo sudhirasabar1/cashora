@@ -76,15 +76,15 @@ async function claimDaily() {
 }
 
 
-  points += 10;
-  completed++;
-  dailyClaimed = true;
+points += 10;
+completed++;
+dailyClaimed = true;
 
-  document.getElementById("dailyBtn").textContent = "Claimed";
-  updateDashboard();
+document.getElementById("dailyBtn").textContent = "Claimed";
+updateDashboard();
 
-  alert("Demo reward: 10 points added!");
-}
+alert("Demo reward: 10 points added!");
+
 
 function completeTask(button, reward) {
   if (button.dataset.done === "true") {
